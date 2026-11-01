@@ -1,0 +1,11 @@
+networkx
+matplotlib
+pandas
+numpy
+requests
+ipykernel
+python-dotenv
+nbconvert
+nbclient
+nbformat
+jupyter_core
