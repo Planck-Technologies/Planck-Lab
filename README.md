@@ -22,6 +22,12 @@ implemented server-side yet), that is reported exactly as measured.
   allocation, multi-venue RFQ execution) comparing a naive/legacy-style
   classical baseline, Planck's classical solver, and Planck's quantum-inspired
   route, plus a parametrizable cost-per-execution breakeven analysis.
+- [`notebooks/assistant_tests.ipynb`](notebooks/assistant_tests.ipynb) —
+  Reproduces the Planck Assistant chat fix's 5 required checks (visible
+  response, grounded parameter retrieval, memory across a simulated reopen,
+  isolation between two synthetic accounts, and behaviour when Ollama doesn't
+  respond) against a locally running instance, using two brand-new throwaway
+  accounts and one synthetic circuit execution.
 - [`planck_lab/`](planck_lab/) — shared Python helpers: realistic synthetic
   dataset generators, naive baseline implementations, and SDK client config.
 - [`results/`](results/) — raw CSVs and PNG charts saved by the notebooks.
@@ -47,3 +53,7 @@ implemented server-side yet), that is reported exactly as measured.
   server-side (by the main platform's own design) — this is reported as
   `capability_unavailable`, not hidden or worked around.
 - The API key committed nowhere: it lives only in a local, gitignored `.env`.
+- `notebooks/assistant_tests.ipynb` uses two brand-new, synthetic throwaway
+  accounts created for that run only (`lab-assistant-*@planck-lab.test`),
+  with their chat memory cleared at the end of the notebook. No real user
+  data, credentials, or chat history appears anywhere in it.
