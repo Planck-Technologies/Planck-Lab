@@ -21,16 +21,72 @@ implemented server-side yet), that is reported exactly as measured.
   Three realistic fintech use cases (portfolio VaR/CVaR, treasury collateral
   allocation, multi-venue RFQ execution) comparing a naive/legacy-style
   classical baseline, Planck's classical solver, and Planck's quantum-inspired
-  route, plus a parametrizable cost-per-execution breakeven analysis.
+  route, plus a parametrizable cost-per-execution breakeven analysis. All
+  inputs come from the sandbox feed layer (`planck_lab/feeds.py`) — see
+  "Sandbox data feeds" below.
 - [`notebooks/assistant_tests.ipynb`](notebooks/assistant_tests.ipynb) —
   Reproduces the Planck Assistant chat fix's 5 required checks (visible
   response, grounded parameter retrieval, memory across a simulated reopen,
   isolation between two synthetic accounts, and behaviour when Ollama doesn't
   respond) against a locally running instance, using two brand-new throwaway
   accounts and one synthetic circuit execution.
-- [`planck_lab/`](planck_lab/) — shared Python helpers: realistic synthetic
-  dataset generators, naive baseline implementations, and SDK client config.
-- [`results/`](results/) — raw CSVs and PNG charts saved by the notebooks.
+- [`planck_lab/`](planck_lab/) — shared Python helpers: the sandbox feed layer
+  (`feeds.py`), realistic synthetic dataset generators (`datasets.py`), naive
+  baseline implementations, and SDK client config.
+- [`results/`](results/) — raw CSVs and PNG charts saved by the notebooks, plus
+  `results/feeds/<scenario>/` with the exact feed each run consumed and its
+  `provenance.json` (input hash ↔ output hash audit).
+
+## Sandbox data feeds
+
+**SANDBOX DATA — synthetic, no client data.** Every finance benchmark ingests
+through `planck_lab/feeds.py`, which imitates the *format* of real fintech
+feeds so a PoC is demonstrable with zero client data:
+
+- **Contract (adapter pattern)** — `FeedSource` protocol:
+  `market_returns(universe, window_days)` / `treasury_positions()` /
+  `rfq_quotes(instrument, side, size)`. `SandboxFeed` is the only
+  implementation; a future `ClientFeed` will be another adapter over the same
+  contract — twins and notebooks don't change when a real feed arrives.
+- **Market feed** — long-format OHLCV with fictitious tickers and synthetic
+  (check-digit-valid) ISINs; regime-switching returns (calm/stress/crisis
+  Markov chain), Student-t fat tails, GARCH-lite vol clustering, and
+  correlation breakdown in stress (equity↔equity rises, gov-bond↔equity turns
+  negative).
+- **Treasury feed** — triparty/collateral-agent style report: accounts
+  (`cash | HQLA_L1 | HQLA_L2 | repo | mmf | corp_bond`) with ECB-style
+  haircuts (L1 0-2%, L2 5-15%, corp 15-25%), funding costs, minimum buffers;
+  obligations (`settlement | margin_call | intraday`) with T+1/T+2 cut-offs
+  and intraday deadlines.
+- **RFQ feed** — FIX Quote-style messages from fictional venues with realistic
+  profiles (market makers: wide spread/low fee; ECNs: raw spread/high fee),
+  log-normal latencies, quote TTLs, and per-venue depth tiers with
+  square-root market impact (`cost = spread/2 + fee + k·(size/depth)^0.5`) —
+  so the naive "best headline price" router is measurably sub-optimal
+  (KPI target: ≥ 1 bp routing headroom at full venue set).
+- **Determinism** — same seed ⇒ same feed ⇒ same hash. Scenario seeds are
+  documented in the notebook (`100/200/300 + n` per scale).
+
+### Go-live checklist (before accepting any REAL feed)
+
+1. Validate the incoming feed against the schema:
+   `planck_lab.feeds.validate_feed(kind, payload)` — it rejects missing
+   fields, out-of-range haircuts, quotes without TTL, crossed markets, etc.,
+   with field-level errors.
+2. Run the full pipeline in sandbox with **anonymized** data first; confirm
+   results are sane and no PII appears in any output.
+3. Sign the data disclaimer (no client data leaves the client environment;
+   outputs remain labeled until the feed is approved).
+4. Only then implement `ClientFeed` as a new `FeedSource` adapter — no changes
+   to twins, notebooks, or baselines.
+
+### Sandbox security stance
+
+- No real data anywhere: tickers/ISINs/venues are fictitious, no PII, and
+  there is **no importer for external files** in this phase (`ClientFeed` is
+  a documented interface only).
+- `.env` holds only `PLANCK_API_KEY` (gitignored). Sandbox feeds are committed
+  as **generators** (code), not as data; run outputs land in `results/`.
 
 ## Reproducing
 
