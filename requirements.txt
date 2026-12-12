@@ -9,3 +9,5 @@ nbconvert
 nbclient
 nbformat
 jupyter_core
+planck_sdk
+pytest

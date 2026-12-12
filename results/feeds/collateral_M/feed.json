@@ -1,0 +1,329 @@
+{
+  "banner": "SANDBOX DATA \u2014 synthetic, no client data",
+  "payload": {
+    "asof": "2026-10-30T14:30:00Z",
+    "currency": "USD",
+    "accounts": [
+      {
+        "account_id": "CASH-000",
+        "type": "cash",
+        "balance": 73054775.86,
+        "haircut_bps": 0.0,
+        "funding_cost_bps": 39.83,
+        "buffer_min": 0.0456,
+        "max_transfer": 59133428.69,
+        "currency": "USD"
+      },
+      {
+        "account_id": "HQLA_L1-001",
+        "type": "HQLA_L1",
+        "balance": 8059681.67,
+        "haircut_bps": 91.0,
+        "funding_cost_bps": 10.8,
+        "buffer_min": 0.1376,
+        "max_transfer": 5908829.12,
+        "currency": "USD"
+      },
+      {
+        "account_id": "HQLA_L2-002",
+        "type": "HQLA_L2",
+        "balance": 27123069.58,
+        "haircut_bps": 729.6,
+        "funding_cost_bps": 21.56,
+        "buffer_min": 0.0941,
+        "max_transfer": 26604029.68,
+        "currency": "USD"
+      },
+      {
+        "account_id": "REPO-003",
+        "type": "repo",
+        "balance": 63516951.82,
+        "haircut_bps": 789.1,
+        "funding_cost_bps": 20.56,
+        "buffer_min": 0.0885,
+        "max_transfer": 54716046.0,
+        "currency": "USD"
+      },
+      {
+        "account_id": "MMF-004",
+        "type": "mmf",
+        "balance": 60430389.91,
+        "haircut_bps": 58.3,
+        "funding_cost_bps": 19.81,
+        "buffer_min": 0.0258,
+        "max_transfer": 44440851.0,
+        "currency": "USD"
+      },
+      {
+        "account_id": "CORP_BOND-005",
+        "type": "corp_bond",
+        "balance": 10376377.85,
+        "haircut_bps": 2029.8,
+        "funding_cost_bps": 52.25,
+        "buffer_min": 0.1463,
+        "max_transfer": 7222120.47,
+        "currency": "USD"
+      },
+      {
+        "account_id": "CASH-006",
+        "type": "cash",
+        "balance": 71956200.87,
+        "haircut_bps": 0.0,
+        "funding_cost_bps": 33.83,
+        "buffer_min": 0.0275,
+        "max_transfer": 48409555.24,
+        "currency": "USD"
+      },
+      {
+        "account_id": "HQLA_L1-007",
+        "type": "HQLA_L1",
+        "balance": 62530872.46,
+        "haircut_bps": 40.4,
+        "funding_cost_bps": 6.92,
+        "buffer_min": 0.1214,
+        "max_transfer": 51112075.86,
+        "currency": "USD"
+      },
+      {
+        "account_id": "HQLA_L2-008",
+        "type": "HQLA_L2",
+        "balance": 42946119.93,
+        "haircut_bps": 907.6,
+        "funding_cost_bps": 36.58,
+        "buffer_min": 0.0947,
+        "max_transfer": 41294967.86,
+        "currency": "USD"
+      },
+      {
+        "account_id": "REPO-009",
+        "type": "repo",
+        "balance": 42582647.09,
+        "haircut_bps": 579.9,
+        "funding_cost_bps": 31.65,
+        "buffer_min": 0.0327,
+        "max_transfer": 30681389.21,
+        "currency": "USD"
+      },
+      {
+        "account_id": "MMF-010",
+        "type": "mmf",
+        "balance": 24244764.96,
+        "haircut_bps": 204.3,
+        "funding_cost_bps": 28.95,
+        "buffer_min": 0.0399,
+        "max_transfer": 20008998.99,
+        "currency": "USD"
+      },
+      {
+        "account_id": "CORP_BOND-011",
+        "type": "corp_bond",
+        "balance": 9801635.24,
+        "haircut_bps": 2222.9,
+        "funding_cost_bps": 61.17,
+        "buffer_min": 0.1667,
+        "max_transfer": 7396273.0,
+        "currency": "USD"
+      },
+      {
+        "account_id": "CASH-012",
+        "type": "cash",
+        "balance": 35055099.83,
+        "haircut_bps": 0.0,
+        "funding_cost_bps": 37.46,
+        "buffer_min": 0.0375,
+        "max_transfer": 30382963.52,
+        "currency": "USD"
+      },
+      {
+        "account_id": "HQLA_L1-013",
+        "type": "HQLA_L1",
+        "balance": 48690520.41,
+        "haircut_bps": 138.3,
+        "funding_cost_bps": 13.89,
+        "buffer_min": 0.0894,
+        "max_transfer": 41051220.69,
+        "currency": "USD"
+      },
+      {
+        "account_id": "HQLA_L2-014",
+        "type": "HQLA_L2",
+        "balance": 55756545.35,
+        "haircut_bps": 832.2,
+        "funding_cost_bps": 32.76,
+        "buffer_min": 0.0538,
+        "max_transfer": 39784440.89,
+        "currency": "USD"
+      }
+    ],
+    "obligations": [
+      {
+        "obligation_id": "OBL-SETTLEMENT-000",
+        "type": "settlement",
+        "amount": 4058466.35,
+        "deadline_iso": "2026-11-02T17:00:00Z",
+        "eligible_collateral_types": [
+          "cash",
+          "corp_bond",
+          "repo"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-MARGIN_CALL-001",
+        "type": "margin_call",
+        "amount": 21493360.31,
+        "deadline_iso": "2026-10-30T17:30:00Z",
+        "eligible_collateral_types": [
+          "HQLA_L2"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-INTRADAY-002",
+        "type": "intraday",
+        "amount": 6925901.17,
+        "deadline_iso": "2026-10-30T17:30:00Z",
+        "eligible_collateral_types": [
+          "HQLA_L1",
+          "HQLA_L2",
+          "cash"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-SETTLEMENT-003",
+        "type": "settlement",
+        "amount": 12001013.77,
+        "deadline_iso": "2026-11-02T17:00:00Z",
+        "eligible_collateral_types": [
+          "repo"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-MARGIN_CALL-004",
+        "type": "margin_call",
+        "amount": 2169186.92,
+        "deadline_iso": "2026-10-30T20:30:00Z",
+        "eligible_collateral_types": [
+          "corp_bond"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-INTRADAY-005",
+        "type": "intraday",
+        "amount": 8635100.37,
+        "deadline_iso": "2026-10-30T16:30:00Z",
+        "eligible_collateral_types": [
+          "corp_bond",
+          "mmf",
+          "repo"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-SETTLEMENT-006",
+        "type": "settlement",
+        "amount": 1950890.14,
+        "deadline_iso": "2026-11-02T17:00:00Z",
+        "eligible_collateral_types": [
+          "HQLA_L1",
+          "corp_bond",
+          "repo"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-MARGIN_CALL-007",
+        "type": "margin_call",
+        "amount": 851849.3,
+        "deadline_iso": "2026-10-30T19:30:00Z",
+        "eligible_collateral_types": [
+          "HQLA_L2",
+          "mmf"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-INTRADAY-008",
+        "type": "intraday",
+        "amount": 10111398.35,
+        "deadline_iso": "2026-10-30T16:30:00Z",
+        "eligible_collateral_types": [
+          "HQLA_L1",
+          "corp_bond"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-SETTLEMENT-009",
+        "type": "settlement",
+        "amount": 2032415.71,
+        "deadline_iso": "2026-11-02T17:00:00Z",
+        "eligible_collateral_types": [
+          "HQLA_L1",
+          "HQLA_L2"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-MARGIN_CALL-010",
+        "type": "margin_call",
+        "amount": 20145297.39,
+        "deadline_iso": "2026-10-30T18:30:00Z",
+        "eligible_collateral_types": [
+          "repo"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-INTRADAY-011",
+        "type": "intraday",
+        "amount": 20417557.03,
+        "deadline_iso": "2026-10-30T15:30:00Z",
+        "eligible_collateral_types": [
+          "HQLA_L1",
+          "cash"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-SETTLEMENT-012",
+        "type": "settlement",
+        "amount": 13657781.23,
+        "deadline_iso": "2026-11-02T17:00:00Z",
+        "eligible_collateral_types": [
+          "HQLA_L2",
+          "corp_bond",
+          "repo"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-MARGIN_CALL-013",
+        "type": "margin_call",
+        "amount": 19617429.58,
+        "deadline_iso": "2026-10-30T20:30:00Z",
+        "eligible_collateral_types": [
+          "HQLA_L1",
+          "cash",
+          "corp_bond"
+        ],
+        "currency": "USD"
+      },
+      {
+        "obligation_id": "OBL-INTRADAY-014",
+        "type": "intraday",
+        "amount": 20263146.44,
+        "deadline_iso": "2026-10-30T15:30:00Z",
+        "eligible_collateral_types": [
+          "HQLA_L1",
+          "HQLA_L2",
+          "cash"
+        ],
+        "currency": "USD"
+      }
+    ]
+  }
+}

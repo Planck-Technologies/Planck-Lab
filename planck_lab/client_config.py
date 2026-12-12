@@ -20,7 +20,10 @@ from pathlib import Path
 try:
     from dotenv import load_dotenv  # type: ignore
     _ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
-    load_dotenv(dotenv_path=_ENV_FILE)
+    # An empty-but-set env var (e.g. os.environ.setdefault(..., "")) must not
+    # block the local .env from providing the key.
+    if not os.environ.get("PLANCK_API_KEY"):
+        load_dotenv(dotenv_path=_ENV_FILE, override=True)
 except ImportError:
     pass
 

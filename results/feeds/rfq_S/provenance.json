@@ -1,0 +1,9 @@
+{
+  "kind": "rfq",
+  "source": "sandbox",
+  "schema_version": "1.0.0",
+  "seed": 304,
+  "input_hash": "a9211ec3c6b080dc",
+  "banner": "SANDBOX DATA \u2014 synthetic, no client data",
+  "file": "feed.json"
+}
