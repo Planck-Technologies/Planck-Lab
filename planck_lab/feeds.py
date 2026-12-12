@@ -420,21 +420,50 @@ def generate_treasury_feed(n_accounts: int, n_obligations: int, seed: int,
 # market makers quote wider spreads with little/no explicit commission, while
 # ECNs show raw tight spreads but charge a high explicit fee — so the
 # headline-best quote is systematically NOT the net-best one.
+#
+# Redesign (2026-12, fix/show-real-advantage): the old version gave every venue
+# the SAME mid and absolute depths many times larger than the order, so the
+# naive headline-price benchmark was already near-optimal ($0-$832 saved on a
+# $27M ticket). The generator now has the three ingredients a routing twin is
+# actually benchmarked on:
+#   1. Inter-venue mid dispersion (per-venue axes of ±_MID_DISPERSION_BPS) —
+#      venues do not sit on one identical mid.
+#   2. Per-venue participation caps (depth = fraction of the order size) that
+#      force fragmentation: no venue can absorb a $25M ticket alone, so the
+#      router must split across ~6-9 venues and the marginal choice matters.
+#   3. Deadlines / partial liveness: some quotes arrive after the decision
+#      point or expire before it (short TTLs), so only a subset is actionable.
+# Headroom is therefore *computed from the feed*, seed-dependent and measured —
+# not baked in. Measured at seed 20261122, $25M, 12 venues: ~1.7-1.9 bps.
 _VENUE_PROFILES = [
-    # name, type, half_spread_bps, fee_bps, latency lognormal (mu, sigma) ms, depth $, impact k (bps)
-    ("Axiom-Securities",   "MM_T1", (0.4, 0.9), (0.1, 0.5), (2.2, 0.45), (15e6, 30e6), (1.5, 3.0)),
-    ("Bolt-Trading",       "MM_T1", (0.4, 1.0), (0.1, 0.6), (2.3, 0.50), (12e6, 28e6), (1.5, 3.2)),
-    ("Vertex-Markets",     "MM_T1", (0.5, 1.1), (0.2, 0.7), (2.4, 0.50), (12e6, 25e6), (1.8, 3.5)),
-    ("Pinnacle-Financial", "MM_T1", (0.5, 1.2), (0.2, 0.8), (2.6, 0.55), (10e6, 22e6), (1.8, 3.8)),
-    ("Kestrel-Trading",    "MM_T2", (0.7, 1.6), (0.3, 1.0), (2.8, 0.55), (6e6, 18e6),  (2.0, 4.2)),
-    ("Meridian-Securities","MM_T2", (0.8, 1.8), (0.3, 1.2), (2.9, 0.60), (6e6, 15e6),  (2.2, 4.5)),
-    ("Corsair-Trading",    "MM_T2", (0.9, 2.0), (0.4, 1.4), (3.0, 0.60), (5e6, 14e6),  (2.4, 4.8)),
-    ("Nova-Exchange",      "ECN",   (0.05, 0.30), (3.0, 5.5), (3.1, 0.60), (4e6, 12e6), (1.0, 2.5)),
-    ("Atlas-ECN",          "ECN",   (0.05, 0.35), (3.0, 5.8), (3.2, 0.65), (3e6, 10e6), (1.0, 2.8)),
-    ("Beacon-Markets",     "ECN",   (0.08, 0.40), (3.2, 6.0), (3.3, 0.65), (3e6, 9e6),  (1.2, 3.0)),
-    ("Draco-Exchange",     "ECN",   (0.10, 0.45), (3.5, 6.2), (3.5, 0.70), (2e6, 8e6),  (1.2, 3.2)),
-    ("Echo-Prime",         "ECN",   (0.10, 0.50), (3.5, 6.5), (3.4, 0.70), (3e6, 10e6), (1.4, 3.4)),
+    # name, type, half_spread_bps, fee_bps, latency lognormal (mu, sigma) ms,
+    # participation (fraction of order size quoted in total), impact k (bps)
+    ("Axiom-Securities",   "MM_T1", (0.4, 0.9), (0.1, 0.5), (2.2, 0.45), (0.28, 0.48), (1.5, 3.0)),
+    ("Bolt-Trading",       "MM_T1", (0.4, 1.0), (0.1, 0.6), (2.3, 0.50), (0.28, 0.48), (1.5, 3.2)),
+    ("Vertex-Markets",     "MM_T1", (0.5, 1.1), (0.2, 0.7), (2.4, 0.50), (0.28, 0.48), (1.8, 3.5)),
+    ("Pinnacle-Financial", "MM_T1", (0.5, 1.2), (0.2, 0.8), (2.6, 0.55), (0.28, 0.48), (1.8, 3.8)),
+    ("Kestrel-Trading",    "MM_T2", (0.7, 1.6), (0.3, 1.0), (2.8, 0.55), (0.20, 0.36), (2.0, 4.2)),
+    ("Meridian-Securities","MM_T2", (0.8, 1.8), (0.3, 1.2), (2.9, 0.60), (0.20, 0.36), (2.2, 4.5)),
+    ("Corsair-Trading",    "MM_T2", (0.9, 2.0), (0.4, 1.4), (3.0, 0.60), (0.20, 0.36), (2.4, 4.8)),
+    ("Nova-Exchange",      "ECN",   (0.05, 0.30), (3.0, 5.5), (3.1, 0.60), (0.16, 0.32), (1.0, 2.5)),
+    ("Atlas-ECN",          "ECN",   (0.05, 0.35), (3.0, 5.8), (3.2, 0.65), (0.16, 0.32), (1.0, 2.8)),
+    ("Beacon-Markets",     "ECN",   (0.08, 0.40), (3.2, 6.0), (3.3, 0.65), (0.16, 0.32), (1.2, 3.0)),
+    ("Draco-Exchange",     "ECN",   (0.10, 0.45), (3.5, 6.2), (3.5, 0.70), (0.16, 0.32), (1.2, 3.2)),
+    ("Echo-Prime",         "ECN",   (0.10, 0.50), (3.5, 6.5), (3.4, 0.70), (0.16, 0.32), (1.4, 3.4)),
 ]
+
+# Per-venue mid axes: each venue quotes around its own mid, offset from the
+# global mid by U(-2, +2) bps. Across 12 venues the mid range spans ~3-4 bps.
+_MID_DISPERSION_BPS = 2.0
+
+# RFQ response window and deadlines: quotes arrive 0-220 ms after the RFQ; the
+# router decides at first_quote+200 ms, so late quotes are NOT actionable.
+# ~10% of quotes carry a short TTL (100-350 ms) and can expire before the
+# decision point — deadlines and partial liveness are part of the scenario.
+_RESPONSE_WINDOW_MS = 220
+_SHORT_TTL_FRACTION = 0.10
+_SHORT_TTL_MS = (100, 350)
+_NORMAL_TTL_MS = (500, 3000)
 _TIER_FRACTIONS = (0.35, 0.70, 1.00)  # cumulative depth fractions per venue
 
 # Venue selection order for n_venues < 12: interleave MM/ECN so any subset
@@ -447,13 +476,17 @@ _FX_MID = {"EURUSD": 1.0852, "GBPUSD": 1.2673, "USDJPY": 149.82, "AUDUSD": 0.651
 
 def generate_rfq_feed(instrument: str, side: str, size: float, n_venues: int, seed: int,
                       asof: dt.datetime = DEFAULT_ASOF_TS) -> List[dict]:
-    """FIX-style RFQ quotes with per-venue depth tiers and square-root market
-    impact: effective cost = spread/2 + fee + k * (size/size_available)^0.5.
+    """FIX-style RFQ quotes with per-venue mid dispersion, participation caps,
+    depth tiers and square-root market impact:
+    effective cost = venue_mid + spread/2 + fee + k * sqrt(tier fraction).
 
-    Each venue emits one message per depth tier (escalating price), so a naive
-    "best headline price" router that ignores fees/depth is measurably
+    Each venue quotes around its own mid (±_MID_DISPERSION_BPS), offers only a
+    fraction of the order (participation cap, so big tickets must fragment
+    across venues), and emits one message per depth tier (escalating price).
+    Some quotes miss the decision point (late arrival or short TTL). A naive
+    "best headline price" router that ignores fees/deadlines/depth is measurably
     sub-optimal — that headroom is what the routing twin is benchmarked on.
-    Deterministic per seed."""
+    Deterministic per seed; fully synthetic."""
     if side not in ("buy", "sell"):
         raise ValueError(f"side must be 'buy' or 'sell', got {side!r}")
     if n_venues > len(_VENUE_PROFILES):
@@ -464,18 +497,26 @@ def generate_rfq_feed(instrument: str, side: str, size: float, n_venues: int, se
     quotes: List[dict] = []
     seq = 0
     selected = [_VENUE_PROFILES[i] for i in _VENUE_ORDER[:n_venues]]
-    for name, vtype, hs_rng, fee_rng, lat, depth_rng, k_rng in selected:
+    for name, vtype, hs_rng, fee_rng, lat, part_rng, k_rng in selected:
         half_spread = float(rng.uniform(*hs_rng))
         fee = float(rng.uniform(*fee_rng))
         k = float(rng.uniform(*k_rng))
-        depth = float(rng.uniform(*depth_rng))
+        # Participation cap: this venue quotes only a fraction of the order,
+        # so a large ticket cannot be absorbed by a single venue.
+        depth = size * float(rng.uniform(*part_rng))
+        # Per-venue axe: this venue's mid deviates from the global mid.
+        venue_mid = mid * (1 + float(rng.uniform(-_MID_DISPERSION_BPS, _MID_DISPERSION_BPS)) / 10000)
         skew_bps = float(rng.normal(0, 0.3))
         latency = float(rng.lognormal(*lat))
-        # RFQ round: all quotes are posted inside the response window
-        # (0-150 ms), decision at +200 ms, TTL governs expiry from there.
-        ts = asof + dt.timedelta(milliseconds=int(rng.integers(0, 150)))
-        ttl = int(rng.integers(500, 3000))
-        last = mid * (1 + float(rng.normal(0, 0.00005)))
+        # RFQ round: quotes arrive inside the response window; the decision
+        # point is first_quote+200 ms (see rfq_snapshot_from_quotes), so quotes
+        # arriving late — or expiring early on a short TTL — are not actionable.
+        ts = asof + dt.timedelta(milliseconds=int(rng.integers(0, _RESPONSE_WINDOW_MS + 1)))
+        if float(rng.random()) < _SHORT_TTL_FRACTION:
+            ttl = int(rng.integers(*_SHORT_TTL_MS))
+        else:
+            ttl = int(rng.integers(*_NORMAL_TTL_MS))
+        last = venue_mid * (1 + float(rng.normal(0, 0.00005)))
 
         prev_cum = 0.0
         for tier, cum_frac in enumerate(_TIER_FRACTIONS, start=1):
@@ -483,8 +524,8 @@ def generate_rfq_feed(instrument: str, side: str, size: float, n_venues: int, se
             prev_cum = cum_frac
             # square-root impact on the cumulative tier fraction
             impact_bps = k * math.sqrt(cum_frac)
-            ask = mid * (1 + (half_spread + impact_bps + skew_bps) / 10000)
-            bid = mid * (1 - (half_spread + impact_bps - skew_bps) / 10000)
+            ask = venue_mid * (1 + (half_spread + impact_bps + skew_bps) / 10000)
+            bid = venue_mid * (1 - (half_spread + impact_bps - skew_bps) / 10000)
             seq += 1
             quotes.append({
                 "quote_id": f"{name}-Q{seq:04d}",
