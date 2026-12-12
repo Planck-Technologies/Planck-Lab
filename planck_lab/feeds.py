@@ -319,6 +319,13 @@ def generate_market_feed(universe: List[dict], window_days: int, seed: int,
         prev_std = z
 
     close = base_price * np.exp(np.cumsum(log_ret, axis=0))
+    # Price floor: over very long windows, repeated crisis compounding can
+    # underflow a price to 0 — impossible for a real instrument (and rejected
+    # by validate_feed). Floor at max(0.01% of base, $0.01) so the 2-decimal
+    # price rounding below can never produce 0.00 either. It never binds in
+    # the <=400d windows of the saved S/M/L feeds (worst observed ratio:
+    # 0.09, i.e. >= $0.036) — so existing feed hashes are unchanged.
+    close = np.maximum(close, np.maximum(base_price * 1e-4, 0.01))
     open_ = np.vstack([base_price, close[:-1]]) * np.exp(
         rng.normal(0, 0.10, size=(window_days, n)) * vol_daily * 2)
     spread_hl = np.abs(rng.normal(0, 0.30, size=(window_days, n))) * vol_daily * 2
