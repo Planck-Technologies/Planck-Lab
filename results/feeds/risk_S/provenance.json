@@ -7,12 +7,12 @@
   "banner": "SANDBOX DATA \u2014 synthetic, no client data",
   "file": "feed.csv",
   "output_hashes": {
-    "risk_scenario_comparison.png": "f417ca965cf72d56",
-    "collateral_liquidity_comparison.png": "d201bc15115bd326",
+    "risk_scenario_comparison.png": "d5b08ec92414a607",
+    "collateral_liquidity_comparison.png": "50ebad4a95c27398",
     "execution_rfq_comparison.png": "20707fbd8c6d14d7",
     "cost_parametrization_breakeven.png": "05d1a7ad93de5e98",
-    "finance_risk_scenario.csv": "c5b82d768be61cab",
-    "finance_collateral_liquidity.csv": "a8b64f9e7727aa3a",
-    "finance_execution_rfq.csv": "ab63b0969917a14a"
+    "finance_risk_scenario.csv": "693f23fa026894da",
+    "finance_collateral_liquidity.csv": "475094b74234bcc3",
+    "finance_execution_rfq.csv": "ab2b03cfadf550fd"
   }
 }
