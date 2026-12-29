@@ -24,6 +24,13 @@ implemented server-side yet), that is reported exactly as measured.
   route, plus a parametrizable cost-per-execution breakeven analysis. All
   inputs come from the sandbox feed layer (`planck_lab/feeds.py`) — see
   "Sandbox data feeds" below.
+- [`notebooks/client_data_poc.ipynb`](notebooks/client_data_poc.ipynb) —
+  **P1 Client Decision Studio PoC** via `planck_sdk` + `planck_lab.client_studio`:
+  real CSV ingestion (`RawTableUpload`), column mapping & readiness validation,
+  client-supplied baseline comparison (never a fabricated baseline), hypothetical
+  what-if runs (labeled simulations, no QPU), structured recommendations and
+  client-branded commercial PDF reports. Uses sandbox feeds exported to CSV only
+  as reproducible format-test inputs (explicitly labeled in the notebook).
 - [`notebooks/assistant_tests.ipynb`](notebooks/assistant_tests.ipynb) —
   Reproduces the Planck Assistant chat fix's 5 required checks (visible
   response, grounded parameter retrieval, memory across a simulated reopen,
@@ -113,3 +120,13 @@ feeds so a PoC is demonstrable with zero client data:
   accounts created for that run only (`lab-assistant-*@planck-lab.test`),
   with their chat memory cleared at the end of the notebook. No real user
   data, credentials, or chat history appears anywhere in it.
+
+## Client data ingestion & PoC helper (`planck_lab.client_studio`)
+
+`planck_lab/client_studio.py` wraps `planck_sdk.PlanckUser` P1 methods for local
+CSV / `.xlsx` client exports (`csv_file_upload`, `xlsx_file_upload`, baseline
+builders and `run_client_poc_flow`). If ingestion returns `readyToRun: false`,
+the flow stops before running solvers or producing a report — never imputing
+missing values or substituting synthetic fallback data. Interactive column
+mapping, What-if Studio and branding export are also available in the QSaaS
+web app at `/qsaas/decision-studio` (Client Studio).

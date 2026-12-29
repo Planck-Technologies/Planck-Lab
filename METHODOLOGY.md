@@ -84,3 +84,21 @@ itself and a row in this file (formula, parameters, seed, justification).
 - Notebooks call the production deployment `https://www.plancktechnologies.xyz`
   unless `PLANCK_BASE_URL` is overridden; auth via `PLANCK_API_KEY` (env or
   local gitignored `.env` — never committed).
+
+## 6. P1 Client Data PoC flow (separate from sandbox benchmarks)
+
+Sections 1–5 describe **synthetic sandbox benchmarks**. P1 client-data PoCs
+(`notebooks/client_data_poc.ipynb`, `planck_lab/client_studio.py` and the QSaaS
+web `/qsaas/decision-studio` page) are a separate evaluation mode:
+
+- Input data is uploaded by the user (CSV or `.xlsx`) and mapped to module
+  schemas; missing values and unknown constraint IDs block readiness. Unmapped
+  schema defaults (`bufferReserve`, `haircut`) are disclosed in `provenance.defaultsApplied`.
+- Base runs use only classical solvers on CPU (`isSynthetic: false` for uploaded
+  files, `uncalibrated`). No QPU execution is performed or claimed.
+- Client baseline comparisons evaluate ONLY the fintech's supplied baseline
+  (strategy rule, allocation list, observed figure or risk-model VaR) or explicitly
+  return `available: false`. Generic naive baselines are not presented as the client.
+- What-if results are hypothetical counterfactual simulations, always labeled
+  and kept separate from measured base-run results. VaR comparisons are non-directional
+  and never monetized as savings. Annualized impacts require `annualFrequency`.
