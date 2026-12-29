@@ -463,11 +463,14 @@ def annealing_rfq(snapshot: dict, decision_time: str, lot_size: float,
     unit_cost = {q["venue"]: _net_unit(side, q["price"], q["feeBps"]) for q in alive}
     venues = [q["venue"] for q in alive]
     sign = 1.0 if side == "buy" else -1.0
+    max_unit_price = max(unit_cost.values())
+    # Minimization objective: +cost (buy) / -proceeds (sell), plus a strictly
+    # positive overflow penalty on BOTH sides scaled to quote prices so that
+    # overflowing a venue's capacity is never profitable.
+    overflow_penalty = max_unit_price * 100.0
+    unassigned_penalty = lot * max_unit_price * 1e3
 
     assignment = [venues[0]] * num_lots
-    used = {venues[0]: order}
-    overflow_penalty = 1e4
-    unassigned_penalty = 1e6
 
     def energy_of(assign: List[str]) -> float:
         u: Dict[str, float] = {}
@@ -480,10 +483,10 @@ def annealing_rfq(snapshot: dict, decision_time: str, lot_size: float,
             u[v] = u.get(v, 0.0) + lot
         for v, amt in u.items():
             cost += max(0.0, amt - capacity.get(v, 0.0)) * overflow_penalty
-        return cost * sign if side == "sell" else cost
+        return cost
 
     current_energy = energy_of(assignment)
-    T0 = 50.0
+    T0 = max(1e-6, lot * max_unit_price * 5e-4)
     for it in range(iterations):
         T = T0 * (1 - it / iterations)
         i = int(rng() * num_lots)
@@ -499,26 +502,49 @@ def annealing_rfq(snapshot: dict, decision_time: str, lot_size: float,
             assignment = nxt
             current_energy = nxt_energy
 
-    used = {}
+    used: Dict[str, float] = {}
     for v in assignment:
-        used[v] = used.get(v, 0.0) + lot
+        if v is not None:
+            used[v] = used.get(v, 0.0) + lot
+
+    # Repair: cap over-capacity venues and re-route overflow to venues with
+    # remaining capacity (best net price first) instead of dropping lots.
+    alloc_by_venue = {v: min(amt, capacity.get(v, 0.0)) for v, amt in used.items()}
+    overflow = sum(max(0.0, amt - capacity.get(v, 0.0)) for v, amt in used.items())
+    preference = sorted(
+        alive,
+        key=lambda q: _net_unit(side, q["price"], q["feeBps"]),
+        reverse=(side == "sell"),
+    )
+    for q in preference:
+        if overflow <= 1e-9:
+            break
+        v = q["venue"]
+        cur = alloc_by_venue.get(v, 0.0)
+        room = max(0.0, capacity.get(v, 0.0) - cur)
+        if room <= 1e-9:
+            continue
+        move = min(overflow, room)
+        alloc_by_venue[v] = cur + move
+        overflow -= move
+
     net_cost = 0.0
     filled = 0.0
-    for v, amt in used.items():
-        capped = min(amt, capacity.get(v, 0.0))
-        if capped <= 1e-9:
+    allocations = []
+    for q in preference:
+        v = q["venue"]
+        amt = alloc_by_venue.get(v, 0.0)
+        if amt <= 1e-9:
             continue
-        net_cost += capped * unit_cost[v]
-        filled += capped
+        net_cost += amt * unit_cost[v]
+        filled += amt
+        allocations.append({"venue": v, "size": amt})
 
     return {
         "netCost": net_cost,
         "filled": filled,
         "fillRate": filled / order,
-        "allocations": [
-            {"venue": v, "size": min(amt, capacity.get(v, 0.0))}
-            for v, amt in used.items() if min(amt, capacity.get(v, 0.0)) > 1e-9
-        ],
+        "allocations": allocations,
         "solver": QI_LABEL,
     }
 

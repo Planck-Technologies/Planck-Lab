@@ -126,6 +126,80 @@ def test_annealing_rfq_tracks_exact_greedy():
     assert qi["filled"] >= exact["filled"] * 0.95
 
 
+def _buy_sell_rfq_books():
+    ts = "2026-09-19T12:00:00Z"
+    sell = {
+        "asOf": ts, "side": "sell", "orderSize": 10_000,
+        "quotes": [
+            {"venue": "Q_TINY_RICH", "price": 10.30, "size": 500, "feeBps": 5, "timestamp": ts, "ttlMs": 60_000},
+            {"venue": "Q_HIGH_FEE_HEADLINE", "price": 10.20, "size": 4_000, "feeBps": 200, "timestamp": ts, "ttlMs": 60_000},
+            {"venue": "Q_BEST_NET", "price": 10.12, "size": 6_000, "feeBps": 10, "timestamp": ts, "ttlMs": 60_000},
+            {"venue": "Q_SECOND_NET", "price": 10.15, "size": 6_000, "feeBps": 80, "timestamp": ts, "ttlMs": 60_000},
+        ],
+    }
+    buy = {
+        "asOf": ts, "side": "buy", "orderSize": 10_000,
+        "quotes": [
+            {"venue": "B_TINY_CHEAP", "price": 9.50, "size": 500, "feeBps": 5, "timestamp": ts, "ttlMs": 60_000},
+            {"venue": "B_HIGH_FEE", "price": 9.80, "size": 5_000, "feeBps": 300, "timestamp": ts, "ttlMs": 60_000},
+            {"venue": "B_BEST_NET", "price": 10.00, "size": 8_000, "feeBps": 10, "timestamp": ts, "ttlMs": 60_000},
+            {"venue": "B_SECOND_NET", "price": 10.05, "size": 6_000, "feeBps": 15, "timestamp": ts, "ttlMs": 60_000},
+        ],
+    }
+    return buy, sell, "2026-09-19T12:00:30Z"
+
+
+def test_local_rfq_sell_maximizes_proceeds_and_buy_minimizes_cost():
+    from planck_lab.feeds import local_rfq_classical
+    buy, sell, decision = _buy_sell_rfq_books()
+
+    ex_sell = local_rfq_classical(sell, decision)
+    assert ex_sell["netCost"] == pytest.approx(101047.505, rel=1e-9)
+    assert ex_sell["benchmarkNetCost"] == pytest.approx(100509.825, rel=1e-9)
+    assert ex_sell["shortfallBps"] > 0
+    assert ex_sell["filled"] == pytest.approx(10_000)
+
+    ex_buy = local_rfq_classical(buy, decision)
+    assert ex_buy["netCost"] == pytest.approx(99929.9875, rel=1e-9)
+    assert ex_buy["netCost"] < ex_buy["benchmarkNetCost"]
+    assert ex_buy["shortfallBps"] > 0
+
+
+@pytest.mark.parametrize("seed", [1, 7, 42, 99])
+def test_annealing_rfq_sell_maximizes_proceeds_and_respects_capacity(seed):
+    from planck_lab.feeds import local_rfq_classical
+    _, sell, decision = _buy_sell_rfq_books()
+    exact = local_rfq_classical(sell, decision)
+    # First quote in `sell` has the best net sell price and only 500 capacity:
+    # annealing starts 100% assigned to it and must reallocate off the overflow
+    # rather than reward overflow or invert the sell objective.
+    qi = annealing_rfq(sell, decision, lot_size=100, seed=seed, iterations=6000)
+
+    assert qi["fillRate"] == pytest.approx(1.0, abs=1e-6)
+    assert qi["netCost"] == pytest.approx(exact["netCost"], rel=1e-3)
+    assert qi["netCost"] > exact["benchmarkNetCost"]
+    caps = {q["venue"]: q["size"] for q in sell["quotes"]}
+    assert sum(a["size"] for a in qi["allocations"]) == pytest.approx(qi["filled"], rel=1e-6)
+    for a in qi["allocations"]:
+        assert a["size"] <= caps[a["venue"]] + 1e-6
+
+
+@pytest.mark.parametrize("seed", [1, 7, 42, 99])
+def test_annealing_rfq_buy_minimizes_cost_and_respects_capacity(seed):
+    from planck_lab.feeds import local_rfq_classical
+    buy, _, decision = _buy_sell_rfq_books()
+    exact = local_rfq_classical(buy, decision)
+    qi = annealing_rfq(buy, decision, lot_size=100, seed=seed, iterations=6000)
+
+    assert qi["fillRate"] == pytest.approx(1.0, abs=1e-6)
+    assert qi["netCost"] <= exact["netCost"] * 1.001
+    assert qi["netCost"] < exact["benchmarkNetCost"]
+    caps = {q["venue"]: q["size"] for q in buy["quotes"]}
+    assert sum(a["size"] for a in qi["allocations"]) == pytest.approx(qi["filled"], rel=1e-6)
+    for a in qi["allocations"]:
+        assert a["size"] <= caps[a["venue"]] + 1e-6
+
+
 def test_rfq_stress_deadlines_reduce_alive_book():
     quotes = SandboxFeed(seed=SEED).rfq_quotes("EURUSD", "buy", 10_000_000, n_venues=6)
     rows = scaling.run_rfq_stress(quotes, 10_000_000, SEED,
