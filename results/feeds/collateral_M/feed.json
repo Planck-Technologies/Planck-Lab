@@ -2,7 +2,7 @@
   "banner": "SANDBOX DATA \u2014 synthetic, no client data",
   "payload": {
     "asof": "2026-10-30T14:30:00Z",
-    "currency": "USD",
+    "currency": "EUR",
     "accounts": [
       {
         "account_id": "CASH-000",
@@ -12,7 +12,7 @@
         "funding_cost_bps": 39.83,
         "buffer_min": 0.0456,
         "max_transfer": 59133428.69,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "HQLA_L1-001",
@@ -22,7 +22,7 @@
         "funding_cost_bps": 10.8,
         "buffer_min": 0.1376,
         "max_transfer": 5908829.12,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "HQLA_L2-002",
@@ -32,7 +32,7 @@
         "funding_cost_bps": 21.56,
         "buffer_min": 0.0941,
         "max_transfer": 26604029.68,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "REPO-003",
@@ -42,7 +42,7 @@
         "funding_cost_bps": 20.56,
         "buffer_min": 0.0885,
         "max_transfer": 54716046.0,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "MMF-004",
@@ -52,7 +52,7 @@
         "funding_cost_bps": 19.81,
         "buffer_min": 0.0258,
         "max_transfer": 44440851.0,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "CORP_BOND-005",
@@ -62,7 +62,7 @@
         "funding_cost_bps": 52.25,
         "buffer_min": 0.1463,
         "max_transfer": 7222120.47,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "CASH-006",
@@ -72,7 +72,7 @@
         "funding_cost_bps": 33.83,
         "buffer_min": 0.0275,
         "max_transfer": 48409555.24,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "HQLA_L1-007",
@@ -82,7 +82,7 @@
         "funding_cost_bps": 6.92,
         "buffer_min": 0.1214,
         "max_transfer": 51112075.86,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "HQLA_L2-008",
@@ -92,7 +92,7 @@
         "funding_cost_bps": 36.58,
         "buffer_min": 0.0947,
         "max_transfer": 41294967.86,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "REPO-009",
@@ -102,7 +102,7 @@
         "funding_cost_bps": 31.65,
         "buffer_min": 0.0327,
         "max_transfer": 30681389.21,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "MMF-010",
@@ -112,7 +112,7 @@
         "funding_cost_bps": 28.95,
         "buffer_min": 0.0399,
         "max_transfer": 20008998.99,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "CORP_BOND-011",
@@ -122,7 +122,7 @@
         "funding_cost_bps": 61.17,
         "buffer_min": 0.1667,
         "max_transfer": 7396273.0,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "CASH-012",
@@ -132,7 +132,7 @@
         "funding_cost_bps": 37.46,
         "buffer_min": 0.0375,
         "max_transfer": 30382963.52,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "HQLA_L1-013",
@@ -142,7 +142,7 @@
         "funding_cost_bps": 13.89,
         "buffer_min": 0.0894,
         "max_transfer": 41051220.69,
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "account_id": "HQLA_L2-014",
@@ -152,7 +152,7 @@
         "funding_cost_bps": 32.76,
         "buffer_min": 0.0538,
         "max_transfer": 39784440.89,
-        "currency": "USD"
+        "currency": "EUR"
       }
     ],
     "obligations": [
@@ -166,7 +166,7 @@
           "corp_bond",
           "repo"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-MARGIN_CALL-001",
@@ -176,7 +176,7 @@
         "eligible_collateral_types": [
           "HQLA_L2"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-INTRADAY-002",
@@ -188,7 +188,7 @@
           "HQLA_L2",
           "cash"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-SETTLEMENT-003",
@@ -198,7 +198,7 @@
         "eligible_collateral_types": [
           "repo"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-MARGIN_CALL-004",
@@ -208,7 +208,7 @@
         "eligible_collateral_types": [
           "corp_bond"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-INTRADAY-005",
@@ -220,7 +220,7 @@
           "mmf",
           "repo"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-SETTLEMENT-006",
@@ -232,7 +232,7 @@
           "corp_bond",
           "repo"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-MARGIN_CALL-007",
@@ -243,7 +243,7 @@
           "HQLA_L2",
           "mmf"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-INTRADAY-008",
@@ -254,7 +254,7 @@
           "HQLA_L1",
           "corp_bond"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-SETTLEMENT-009",
@@ -265,7 +265,7 @@
           "HQLA_L1",
           "HQLA_L2"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-MARGIN_CALL-010",
@@ -275,7 +275,7 @@
         "eligible_collateral_types": [
           "repo"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-INTRADAY-011",
@@ -286,7 +286,7 @@
           "HQLA_L1",
           "cash"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-SETTLEMENT-012",
@@ -298,7 +298,7 @@
           "corp_bond",
           "repo"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-MARGIN_CALL-013",
@@ -310,7 +310,7 @@
           "cash",
           "corp_bond"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       },
       {
         "obligation_id": "OBL-INTRADAY-014",
@@ -322,7 +322,7 @@
           "HQLA_L2",
           "cash"
         ],
-        "currency": "USD"
+        "currency": "EUR"
       }
     ]
   }

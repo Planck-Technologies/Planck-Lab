@@ -142,6 +142,6 @@ def test_live_run_twin_classical_roundtrip():
             scenario={"decisionTime": decision_time, "lotSize": ORDER / 50},
             compute_mode="classical", seed=42,
         )
-        assert run.get("status") == "completed"
-        results[seed] = run["result"]["netCost"]
+        assert run.status == "completed"
+        results[seed] = run.result["netCost"]
     assert results[SEED] != results[SEED + 1]  # server result reacts to the feed

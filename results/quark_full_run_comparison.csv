@@ -1,5 +1,5 @@
 algorithm,quark_optimizer,backend,shots,success_rate,runtime_ms_reported,wall_clock_ms,gate_count,quark_applied,error
-vqe,True,quantum_inspired_gpu,2048,13.916015625,111.15686161029339,8732.142300345004,79,True,
-vqe,False,quantum_inspired_gpu,2048,10.15625,98.17787354397774,8982.887400314212,79,False,
-qaoa,True,quantum_inspired_gpu,2048,5.224609375,91.48870931524038,9066.487699747086,114,True,
-qaoa,False,quantum_inspired_gpu,2048,3.369140625,48.08973727333546,9016.8297002092,114,False,
+vqe,True,quantum_inspired_gpu,2048,10.595703125,73.4598617027998,8724.385700072162,79,True,
+vqe,False,quantum_inspired_gpu,2048,10.15625,98.17787354397774,9066.850499948487,79,False,
+qaoa,True,quantum_inspired_gpu,2048,4.6875,91.99754708963633,9041.18209995795,114,True,
+qaoa,False,quantum_inspired_gpu,2048,3.369140625,48.08973727333546,9033.367000054568,114,False,

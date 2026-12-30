@@ -598,7 +598,7 @@ def run_risk_scaling(build_inputs: Callable[[int, int, int], Tuple[dict, dict]],
             "naive_quality": naive_res["var"], "optimized_quality": opt_res["var"],
             "qi_quality": mc_res["var"],
             "qi_label": mc_res["solver"],
-            "quality_note": "VaR (USD loss) — all three compute the same quantity",
+            "quality_note": "VaR (EUR loss) — all three compute the same quantity",
         })
     return rows
 
@@ -636,7 +636,7 @@ def run_collateral_scaling(build_snapshot: Callable[[int, int, int], dict],
             # fix — surfaced, never hidden (the server reports the same warning)
             "qi_hard_violations": len(qi_res.get("hardViolations", [])),
             "qi_label": QI_LABEL,
-            "quality_note": "totalCost (USD funding cost) — lower is better; exact is provably optimal",
+            "quality_note": "totalCost (EUR funding cost) — lower is better; exact is provably optimal",
         })
     return rows
 
@@ -668,7 +668,7 @@ def run_rfq_scaling(build_quotes: Callable[[int, float, int], List[dict]],
             "headroom_bps": opt_out["shortfallBps"],
             "optimized_fill": opt_out["filled"], "qi_fill": qi_out["filled"],
             "qi_label": QI_LABEL,
-            "quality_note": "netCost (USD) — naive = headline-price benchmark from the same run",
+            "quality_note": "netCost (EUR) — naive = headline-price benchmark from the same run",
         })
     return rows
 

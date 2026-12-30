@@ -61,19 +61,29 @@ place where numbers come from assumptions rather than measurements:
 
 | Parameter | Value | Justification |
 |---|---|---|
-| `cost_per_execution_usd` | swept $0–$50 (101 points) | hypothetical per-call price of using Planck vs an already-paid in-house tool; the sweep shows the breakeven instead of picking a point |
-| `cloud_compute_cost_per_second` | $0.50/s | converts Risk-twin time saved to dollars; order-of-magnitude of a billed cloud GPU/CPU second, sensitivity visible on the chart |
+| `cost_per_execution_eur` | swept €0–€50 (101 points) | hypothetical per-call price of using Planck vs an already-paid in-house tool; the sweep shows the breakeven instead of picking a point |
+| `cloud_compute_cost_per_second_eur` | €0.50/s | converts Risk-twin time saved to euros; order-of-magnitude of a billed cloud GPU/CPU second, sensitivity visible on the chart |
 
 Everything else is either a real HTTP call to the platform (*measured*) or a
 seeded local computation over the synthetic feeds (*synthetic, labeled*).
 
-## 4. No fabricated QPU/HPC numbers — policy
+## 4. Synthetic QPU emulation — policy
 
-This repository contains **no** projected QPU/HPC performance figures. Where a
-quantum-hardware backend is discussed at all, it is to state explicitly that
-nothing ran on one. If a forward-looking estimate is ever added, it must ship
-with a visible **"SIMULATED OUTLOOK — not measured"** banner on the figure
-itself and a row in this file (formula, parameters, seed, justification).
+The QPU sections in `financial_use_cases.ipynb` and `scaling_advantage.ipynb`
+use `planck_lab/qpu_emulation.py`: a deterministic, hardware-shaped measurement
+emulator, never an actual IBM/QPU execution. The classical result defines a
+64-bit decision fingerprint (SHA-256); the emulator samples 4096 or 2048 shots
+with seed 42 or the documented scenario seed, depolarizing probability 0.01 and
+readout-error probability 0.02. Reported KPIs are target-state count/frequency,
+shots, seed, noise parameters and measured emulator wall time. The target
+state is not optimized by the emulator, and no speedup or financial advantage
+is inferred. Every figure and CSV carries `executionMethod: qpu-emulation`,
+`qpuExecuted: false`, `isSynthetic: true`, `hardwareProvider: null` and a visible
+**QPU EMULATION — synthetic, no physical QPU or provider** label.
+
+All synthetic monetary inputs, KPI outputs and economic reports are denominated
+in EUR. Values are generated directly in EUR; no fictitious USD/EUR FX conversion
+is applied.
 
 ## 5. Determinism & environment
 

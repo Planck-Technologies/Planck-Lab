@@ -49,7 +49,7 @@ def test_shadow_orchestration_preserves_actual_and_realized_outcomes():
             "snapshot": {"quotes": [{"venue": "real-client-venue"}]},
             "externalDecisionId": "client-order-1",
             "actualDecision": {"moduleId": "execution-rfq", "type": "fixed-venue", "venue": "real-client-venue"},
-            "realizedOutcomes": [{"metric": "cost", "value": 10, "unit": "USD", "source": "OMS", "observedAt": "2026-01-01T00:00:00Z"}],
+            "realizedOutcomes": [{"metric": "cost", "value": 10, "unit": "EUR", "source": "OMS", "observedAt": "2026-01-01T00:00:00Z"}],
         }],
     )
     assert result["validation"]["realClientInputsSubmitted"] == 1

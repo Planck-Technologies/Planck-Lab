@@ -95,6 +95,18 @@ feeds so a PoC is demonstrable with zero client data:
 - `.env` holds only `PLANCK_API_KEY` (gitignored). Sandbox feeds are committed
   as **generators** (code), not as data; run outputs land in `results/`.
 
+## QPU emulation and EUR reporting
+
+The finance notebooks include a separate **QPU EMULATION** section powered by
+`planck_lab/qpu_emulation.py` and `qpu_reports.py`. It samples a classical
+result's decision fingerprint with documented synthetic depolarizing and readout
+noise. Every result carries `qpuExecuted: false`, `isSynthetic: true`,
+`hardwareProvider: null` and the visible QPU EMULATION label. It is not an IBM or
+other provider execution, not a quantum-inspired annealer, and not evidence of
+quantum advantage. CSV and PNG outputs are `qpu_emulation_finance.*` and
+`scaling_qpu_emulation.*`. All synthetic monetary inputs, benchmark KPIs and
+commercial reports are denominated directly in EUR (no FX conversion).
+
 ## Reproducing
 
 1. Run the main Planck QSaaS repo locally (`pnpm dev`) with Quark's

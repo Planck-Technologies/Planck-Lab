@@ -151,14 +151,14 @@ def build_risk_snapshot(n_positions: int, seed: int = 11, n_days: int = 400) -> 
             quantities[s] = round(target_notional / prices[s], 2)
 
     positions = [
-        {"symbol": s, "quantity": quantities[s], "price": round(prices[s], 4), "currency": "USD"}
+        {"symbol": s, "quantity": quantities[s], "price": round(prices[s], 4), "currency": "EUR"}
         for s in symbols
     ]
     returns = {s: daily_returns[:, i].round(8).tolist() for i, s in enumerate(symbols)}
 
     return {
         "asOf": dt.date.today().isoformat(),
-        "currency": "USD",
+        "currency": "EUR",
         "positions": positions,
         "returns": returns,
     }
@@ -184,7 +184,7 @@ def build_collateral_snapshot(n_accounts: int, n_obligations: int, seed: int = 2
         balance = float(rng.uniform(2e6, 80e6))
         accounts.append({
             "id": f"ACC-{kind}-{i:03d}",
-            "currency": "USD",
+            "currency": "EUR",
             "balance": round(balance, 2),
             "bufferReserve": min(1.0, max(0.0, round(buffer_r + rng.uniform(-0.01, 0.01), 4))),
             "haircut": max(0.0, round(haircut + rng.uniform(-0.02, 0.02), 4)),
@@ -204,7 +204,7 @@ def build_collateral_snapshot(n_accounts: int, n_obligations: int, seed: int = 2
         eligible = list(rng.choice(account_ids, size=min(n_eligible, n_accounts), replace=False))
         obligations.append({
             "id": f"OBL-{kind}-{j:03d}",
-            "currency": "USD",
+            "currency": "EUR",
             "amountDue": round(amount, 2),
             "cutoff": cutoff,
             "eligibleAccountIds": eligible,
@@ -212,7 +212,7 @@ def build_collateral_snapshot(n_accounts: int, n_obligations: int, seed: int = 2
 
     return {
         "asOf": dt.date.today().isoformat(),
-        "currency": "USD",
+        "currency": "EUR",
         "accounts": accounts,
         "obligations": obligations,
     }

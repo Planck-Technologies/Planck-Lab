@@ -3,16 +3,18 @@
   "source": "sandbox",
   "schema_version": "1.0.0",
   "seed": 108,
-  "input_hash": "1c72506d3e5749de",
+  "input_hash": "3f173309848d09b3",
   "banner": "SANDBOX DATA \u2014 synthetic, no client data",
   "file": "feed.csv",
   "output_hashes": {
-    "risk_scenario_comparison.png": "52a4ffa9627b26aa",
-    "collateral_liquidity_comparison.png": "d3881c11702d0b9c",
+    "risk_scenario_comparison.png": "ec15e2b92c585d47",
+    "collateral_liquidity_comparison.png": "a6a5ffd306c9c24f",
     "execution_rfq_comparison.png": "20707fbd8c6d14d7",
-    "cost_parametrization_breakeven.png": "05d1a7ad93de5e98",
-    "finance_risk_scenario.csv": "7499e6d366ed4559",
-    "finance_collateral_liquidity.csv": "58ba9ec079c54f8e",
-    "finance_execution_rfq.csv": "ab63b0969917a14a"
+    "cost_parametrization_breakeven.png": "057dc991b6aaa0a4",
+    "finance_risk_scenario.csv": "4ce75131281575cf",
+    "finance_collateral_liquidity.csv": "84868cef196acb2c",
+    "finance_execution_rfq.csv": "07e11901ad624d89",
+    "qpu_emulation_finance.csv": "b748a8c97ad0ef55",
+    "qpu_emulation_finance.png": "013e10aacd846eea"
   }
 }

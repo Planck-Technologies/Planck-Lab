@@ -162,7 +162,7 @@ def build_universe(n_positions: int, seed: int = 7) -> List[dict]:
                 "ticker": ticker,
                 "isin": _synthetic_isin(rng, ticker),
                 "asset_class": cls,
-                "currency": "USD",
+                "currency": "EUR",
                 "base_price": round(float(rng.uniform(px_lo, px_hi)), 5 if cls == "fx" else 2),
                 "vol_annual": round(float(vol * rng.uniform(0.85, 1.15)), 4),
                 "mu_daily": prof["mu"],
@@ -346,7 +346,7 @@ def generate_market_feed(universe: List[dict], window_days: int, seed: int,
         "close": close.ravel(),
         "volume": volume.astype(np.int64).ravel(),
         "asset_class": np.tile(classes, window_days),
-        "currency": "USD",
+        "currency": "EUR",
     })
     px_cols = ["open", "high", "low", "close"]
     fx_mask = out["asset_class"] == "fx"
@@ -388,7 +388,7 @@ def generate_treasury_feed(n_accounts: int, n_obligations: int, seed: int,
             "funding_cost_bps": round(float(rng.uniform(*spec["cost_bps"])), 2),
             "buffer_min": round(float(rng.uniform(*spec["buffer"])), 4),
             "max_transfer": round(balance * float(rng.uniform(0.6, 1.0)), 2),
-            "currency": "USD",
+            "currency": "EUR",
         })
 
     def _deadline(kind: str) -> str:
@@ -414,10 +414,10 @@ def generate_treasury_feed(n_accounts: int, n_obligations: int, seed: int,
             "amount": round(float(rng.uniform(0.5e6, 25e6)), 2),
             "deadline_iso": _deadline(kind),
             "eligible_collateral_types": eligible,
-            "currency": "USD",
+            "currency": "EUR",
         })
 
-    return {"asof": asof.isoformat() + "Z", "currency": "USD",
+    return {"asof": asof.isoformat() + "Z", "currency": "EUR",
             "accounts": accounts, "obligations": obligations}
 
 
@@ -704,7 +704,7 @@ def validate_feed(kind: str, payload) -> None:
 # passing them through these same adapters — twins and notebooks untouched.
 
 
-def risk_snapshot_from_market(df: pd.DataFrame, seed: int = 0, currency: str = "USD") -> dict:
+def risk_snapshot_from_market(df: pd.DataFrame, seed: int = 0, currency: str = "EUR") -> dict:
     """Market OHLCV feed -> Risk Scenario snapshot (positions + daily returns)."""
     validate_feed("market", df)
     rng = np.random.default_rng(seed)
@@ -734,7 +734,7 @@ _TYPE_TO_ACCOUNT_KIND = {
 }
 
 
-def collateral_snapshot_from_treasury(feed: dict, currency: str = "USD") -> dict:
+def collateral_snapshot_from_treasury(feed: dict, currency: str = "EUR") -> dict:
     """Triparty-style treasury report -> Collateral & Liquidity snapshot."""
     validate_feed("treasury", feed)
     accounts = []
@@ -789,7 +789,7 @@ def rfq_snapshot_from_quotes(quotes: List[dict], side: str, order_size: float
         })
     first_ts = min(dt.datetime.fromisoformat(q["timestamp"].replace("Z", "")) for q in quotes)
     decision_time = (first_ts + dt.timedelta(milliseconds=200)).isoformat() + "Z"
-    snapshot = {"asOf": first_ts.isoformat() + "Z", "side": side,
+    snapshot = {"asOf": first_ts.isoformat() + "Z", "side": side, "currency": "EUR",
                 "orderSize": order_size, "quotes": snap_quotes}
     return snapshot, decision_time
 
