@@ -130,3 +130,15 @@ the flow stops before running solvers or producing a report — never imputing
 missing values or substituting synthetic fallback data. Interactive column
 mapping, What-if Studio and branding export are also available in the QSaaS
 web app at `/qsaas/decision-studio` (Client Studio).
+
+
+## P2 Shadow Mode helper (`planck_lab.shadow_mode`)
+
+`run_shadow_evaluation` orchestrates the versioned production Decision API through
+`planck_sdk.PlanckUser.production`: create a Shadow Stream, submit real client
+operational inputs with external IDs and actual decisions, wait for durable jobs,
+verify evidence labels, and collect the period evaluation. It never creates input
+records, executes client operations, or treats estimated impact as realized savings.
+The unit tests use controlled mocks and are not client operational performance
+results. See `internal_qsaas-planck/docs/P2_PRODUCTION_API.md` for API details and
+`P2_DEPLOYMENT.md` for deployment requirements and production blockers.
